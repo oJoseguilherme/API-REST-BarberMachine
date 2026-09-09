@@ -1,0 +1,47 @@
+openapi: 3.0.1
+info:
+  title: BarberMachine API
+  version: v1
+tags:
+  - name: "1. Catálogo"
+    description: "Vitrine pública de produtos — acessível sem autenticação"
+  - name: "2. Minha Conta"
+    description: "Área do cliente — perfil, endereços e lista de desejos"
+  - name: "3. Meus Pedidos"
+    description: "Área do cliente — checkout e acompanhamento de pedidos"
+  - name: "4. Admin - Máquinas"
+    description: "Gestão administrativa de máquinas/produtos"
+  - name: "5. Admin - Marcas"
+    description: "Gestão administrativa de marcas"
+  - name: "6. Admin - Lâminas"
+    description: "Gestão administrativa de lâminas"
+  - name: "7. Admin - Baterias"
+    description: "Gestão administrativa de baterias"
+  - name: "8. Admin - Carregadores"
+    description: "Gestão administrativa de carregadores"
+  - name: "9. Admin - Corpos de Máquina"
+    description: "Gestão administrativa de corpos de máquina"
+  - name: "10. Admin - Tipos de Máquina"
+    description: "Consulta de tipos de máquina"
+  - name: "11. Admin - Tipos de Lâmina"
+    description: "Consulta de tipos de lâmina"
+  - name: "12. Admin - Clientes"
+    description: "Gestão administrativa de clientes"
+  - name: "13. Admin - Pedidos"
+    description: "Gestão administrativa de pedidos"
+  - name: "14. Relatórios"
+    description: "Relatórios e indicadores administrativos"
+components:
+  securitySchemes:
+    keycloakAuth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: http://localhost:8080/realms/barbermachine/protocol/openid-connect/auth
+          tokenUrl: http://localhost:8080/realms/barbermachine/protocol/openid-connect/token
+          scopes:
+            openid: OpenID Connect
+            profile: Profile
+            email: Email
+security:
+  - keycloakAuth: []

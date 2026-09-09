@@ -1,0 +1,158 @@
+@startuml barberMachine
+
+' --- ENUMS ---
+
+enum TipoMaquina {
+    + MAQUINA_CORTE
+    + MAQUINA_ACABAMENTO
+    + SHAVING
+    + DEPILACAO_NASAL
+    + DEPILACAO_INTIMA
+}
+
+enum TipoLamina {
+    + FADE
+    + TAPPER
+    + ACABAMENTO
+    + SHAVING
+}
+
+enum PedidoStatus {
+    + AGUARDANDO_PAGAMENTO
+    + PAGO
+    + EM_SEPARACAO
+    + ENVIADO
+    + ENTREGUE
+    + CANCELADO
+}
+
+enum FormaPagamento {
+    + PIX
+    + CARTAO_CREDITO
+    + BOLETO
+}
+
+' --- ENTIDADES DE CATÁLOGO E MÁQUINAS (Administrativo) ---
+
+class Marca {
+    - id : Long
+    - nome : String
+    - paisOrigem : String
+}
+
+class Bateria {
+    - id : Long
+    - nome : String
+    - capacidadeMAh : double
+    - voltagem : double
+}
+
+class CorpoMaquina {
+    - id : Long
+    - peso : double
+    - potenciaMotor : double
+}
+
+abstract class Carregador {
+    - id : Long
+    - potenciaWatts : double
+    - comprimentoCabo : double
+}
+
+class CarregadorUsb {
+    - tipoEntrada : String 
+    - compativelPowerBank : boolean
+}
+
+class CarregadorBase {
+    - possuiDock : boolean
+    - indicadorLED : boolean
+}
+
+class Lamina {
+    - id : Long
+}
+
+class Maquina {
+    - id : Long
+    - nome : String
+    - precoCusto : Double
+    - preco : Double
+    - estoque : Integer
+}
+
+' --- ENTIDADES DE E-COMMERCE (Usuários e Vendas) ---
+
+class Cliente {
+    - id : Long
+    - nome : String
+    - email : String
+    - dataCadastro : LocalDateTime
+}
+
+class Endereco {
+    - id : Long
+    - endereco : String
+    - cep : String
+    - cidade : String
+    - complemento : String
+    - dataCadastro : LocalDateTime
+}
+
+class ListaDesejo {
+    - id : Long
+    - dataCadastro : LocalDateTime
+}
+
+class Pedido {
+    - id : Long
+    - dataPedido : LocalDateTime
+    - codigoPix : String
+    - total : Double
+    - dataCadastro : LocalDateTime
+}
+
+class ItemPedido {
+    - id : Long
+    - tipoProduto : String
+    - idProduto : Long
+    - nomeProduto : String
+    - quantidade : Integer
+    - precoUnitario : Double
+    - subtotal : Double
+    - dataCadastro : LocalDateTime
+}
+
+' --- RELACIONAMENTOS ---
+
+' Relacionamentos Catálogo
+Lamina --> TipoLamina
+Lamina --> TipoMaquina
+Lamina "*" o--> "1" Marca
+
+CorpoMaquina "*" o--> "1" Bateria
+
+Carregador "*" o-up-> "1" Marca
+Carregador <|-- CarregadorUsb
+Carregador <|-- CarregadorBase
+
+Maquina "*" o-up-> "1" Marca
+Maquina "1" *--> "1" CorpoMaquina
+Maquina "*" o--> "1" Carregador 
+Maquina "*" o--> "*" Lamina 
+Maquina -up-> TipoMaquina
+
+' Relacionamentos E-commerce
+Endereco "*" o--> "1" Cliente
+
+ListaDesejo "1" *--> "1" Cliente
+ListaDesejo "*" o--> "*" Maquina
+
+Pedido "*" o--> "1" Cliente
+Pedido --> PedidoStatus
+Pedido --> FormaPagamento
+Pedido "*" o--> "1" Endereco
+Pedido "1" *--> "*" ItemPedido 
+ItemPedido "*" o--> "1" Pedido
+
+@enduml
